@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .box { fill:#fff; stroke:#333; stroke-width:1.5; }
+    .title { font-weight:bold; fill:#111; }
+    .item { fill:#333; font-size:12px; }
+    .note { fill:#666; font-size:11px; font-style:italic; }
+    .arrow { stroke:#555; stroke-width:1.2; marker-end:url(#arrowHead); fill:none; }
+    .inherit { stroke-dasharray:4 2; stroke:#999; marker-end:url(#arrowHead); }
+    .base-class { fill:#f0f8ff; stroke:#0066cc; }
+    .sub-class { fill:#f0fff0; stroke:#228b22; }
+  </style>
+  <defs>
+    <marker id="arrowHead" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3">
+      <path d="M0,0 L6,3 L0,6 z" fill="#555" />
+    </marker>
+  </defs>
+
+  <!-- TrainConfigBase -->
+  <g transform="translate(30,30)">
+    <rect class="box base-class" x="0" y="0" width="360" height="250" rx="6"/>
+    <text class="title" x="12" y="20">TrainConfigBase</text>
+    <text class="item" x="12" y="44">- n_epochs: int</text>
+    <text class="item" x="12" y="62">- batch_size: int</text>
+    <text class="item" x="12" y="80">- model_config: ModelConfig | VLMConfig</text>
+    <text class="item" x="12" y="98">- file_dataset: FileDataset</text>
+    <text class="item" x="12" y="116">- data_loader_config: DataLoaderConfig</text>
+    <text class="item" x="12" y="134">- loss_config: LossConfig</text>
+    <text class="item" x="12" y="152">- optim_config: OptimConfig</text>
+    <text class="item" x="12" y="170">- ds_config: DsConfig</text>
+    <text class="item" x="12" y="188">- kd_config?: KDConfig</text>
+    <text class="item" x="12" y="206">- gradient_accumulation_steps: int</text>
+    <text class="item" x="12" y="224">- eval_batch_interval: int</text>
+    <text class="item" x="12" y="242">- eval_config: EvalConfig</text>
+    <text class="note" x="12" y="264">所有训练配置的基类</text>
+  </g>
+
+  <!-- SFTTrainConfig -->
+  <g transform="translate(420,30)">
+    <rect class="box sub-class" x="0" y="0" width="280" height="80" rx="6"/>
+    <text class="title" x="12" y="20">SFTTrainConfig</text>
+    <text class="item" x="12" y="44">- mask_prompt: bool = True</text>
+    <text class="note" x="12" y="62">继承自 TrainConfigBase</text>
+  </g>
+
+  <!-- DPOTrainConfig -->
+  <g transform="translate(730,30)">
+    <rect class="box sub-class" x="0" y="0" width="280" height="80" rx="6"/>
+    <text class="title" x="12" y="20">DPOTrainConfig</text>
+    <text class="item" x="12" y="44">- dpo_config: DPOConfig</text>
+    <text class="note" x="12" y="62">继承自 TrainConfigBase</text>
+  </g>
+
+  <!-- GRPOTrainConfig -->
+  <g transform="translate(420,140)">
+    <rect class="box sub-class" x="0" y="0" width="280" height="80" rx="6"/>
+    <text class="title" x="12" y="20">GRPOTrainConfig</text>
+    <text class="item" x="12" y="44">- grpo_config: GRPOConfig</text>
+    <text class="note" x="12" y="62">继承自 TrainConfigBase</text>
+  </g>
+
+  <!-- TrainConfig (向后兼容) -->
+  <g transform="translate(730,140)">
+    <rect class="box sub-class" x="0" y="0" width="280" height="80" rx="6"/>
+    <text class="title" x="12" y="20">TrainConfig</text>
+    <text class="item" x="12" y="44">- dpo_config?: DPOConfig</text>
+    <text class="item" x="12" y="62">- grpo_config?: GRPOConfig</text>
+    <text class="note" x="12" y="80">继承自 SFTTrainConfig</text>
+  </g>
+
+  <!-- Inheritance arrows -->
+  <path class="inherit" d="M420,70 C380,70 380,120 340,120" />
+  <path class="inherit" d="M730,70 C670,70 670,120 610,120" />
+  <path class="inherit" d="M420,180 C380,180 380,230 340,230" />
+  <path class="inherit" d="M730,180 C670,180 670,230 610,230" />
+  <path class="inherit" d="M730,220 C730,250 730,280 730,280" />
+
+  <!-- DataLoaderConfig -->
+  <g transform="translate(30,320)">
+    <rect class="box" x="0" y="0" width="260" height="120" rx="6"/>
+    <text class="title" x="12" y="20">DataLoaderConfig</text>
+    <text class="item" x="12" y="44">- pin_memory: bool</text>
+    <text class="item" x="12" y="62">- num_workers: int</text>
+    <text class="item" x="12" y="80">- shuffle: bool</text>
+    <text class="item" x="12" y="98">- drop_last: bool</text>
+  </g>
+
+  <!-- LossConfig -->
+  <g transform="translate(330,320)">
+    <rect class="box" x="0" y="0" width="260" height="120" rx="6"/>
+    <text class="title" x="12" y="20">LossConfig</text>
+    <text class="item" x="12" y="44">- critical_tokens?: List[int]</text>
+    <text class="item" x="12" y="62">- critical_alpha: float</text>
+    <text class="item" x="12" y="80">- aux_loss_coef?: float</text>
+    <text class="note" x="12" y="102">MoE 辅助损失；None/0 关闭</text>
+  </g>
+
+  <!-- OptimConfig -->
+  <g transform="translate(630,320)">
+    <rect class="box" x="0" y="0" width="300" height="160" rx="6"/>
+    <text class="title" x="12" y="20">OptimConfig</text>
+    <text class="item" x="12" y="44">- optim_type: str</text>
+    <text class="item" x="12" y="62">- enable_lr_scheduler: bool</text>
+    <text class="item" x="12" y="80">- initial_lr/weight_decay</text>
+    <text class="item" x="12" y="98">- warmup_iters/min_lr/max_lr</text>
+    <text class="item" x="12" y="116">- cosine_annealing_period(_mul)</text>
+  </g>
+
+  <!-- DsConfig -->
+  <g transform="translate(370,120)">
+    <rect class="box" x="0" y="0" width="350" height="212" rx="6"/>
+    <text class="title" x="12" y="20">DsConfig</text>
+    <text class="item" x="12" y="44">- zero_config: DsZeROConfig</text>
+    <text class="item" x="12" y="62">- bf16_config?: DsBf16Config</text>
+    <text class="item" x="12" y="80">- fp16_config?: DsFp16Config</text>
+    <text class="item" x="12" y="98">- gradient_clipping?: float</text>
+    <text class="item" x="12" y="116">- activation_checkpointing?: DsActivationCheckpointingConfig</text>
+    <text class="note" x="12" y="140">默认启用 BF16，如需 FP16 请关闭 BF16</text>
+  </g>
+
+  <!-- DPOConfig -->
+  <g transform="translate(30,480)">
+    <rect class="box" x="0" y="0" width="230" height="110" rx="6"/>
+    <text class="title" x="12" y="20">DPOConfig</text>
+    <text class="item" x="12" y="44">- loss_beta/label_smoothing</text>
+    <text class="item" x="12" y="62">- loss_mode/nll_loss_coef?</text>
+  </g>
+
+  <!-- GRPOConfig -->
+  <g transform="translate(270,480)">
+    <rect class="box" x="0" y="0" width="300" height="130" rx="6"/>
+    <text class="title" x="12" y="20">GRPOConfig</text>
+    <text class="item" x="12" y="44">- grpo_steps/group_size</text>
+    <text class="item" x="12" y="62">- clip eps(beta/delta)</text>
+    <text class="item" x="12" y="80">- importance: 'seq'|'token'</text>
+    <text class="item" x="12" y="98">- gen_*: max_new_tokens/top_k/top_p…</text>
+  </g>
+
+  <!-- KDConfig -->
+  <g transform="translate(580,480)">
+    <rect class="box" x="0" y="0" width="230" height="110" rx="6"/>
+    <text class="title" x="12" y="20">KDConfig</text>
+    <text class="item" x="12" y="44">- teacher_logits_provider</text>
+    <text class="item" x="12" y="62">- kd_coef</text>
+  </g>
+
+  <!-- EvalConfig -->
+  <g transform="translate(820,480)">
+    <rect class="box" x="0" y="0" width="250" height="110" rx="6"/>
+    <text class="title" x="12" y="20">EvalConfig</text>
+    <text class="item" x="12" y="44">- max_new_tokens/temperature</text>
+    <text class="item" x="12" y="62">- top_p/top_k</text>
+  </g>
+
+  <!-- Associations from TrainConfigBase -->
+  <path class="arrow" d="M390,245 C430,245 430,170 370,170" />
+  <path class="arrow" d="M210,320 C210,340 160,360 160,360" />
+  <path class="arrow" d="M330,320 C330,340 460,360 460,360" />
+  <path class="arrow" d="M390,280 C520,380 630,380 630,380" />
+
+  <!-- Associations to specific configs -->
+  <path class="arrow" d="M420,110 C420,130 420,480 420,480" />
+  <path class="arrow" d="M730,110 C730,130 730,480 730,480" />
+  <path class="arrow" d="M420,220 C420,240 420,480 420,480" />
+  <path class="arrow" d="M730,220 C730,240 730,480 730,480" />
+
+  <!-- Legend -->
+  <g transform="translate(940,650)">
+    <rect class="box" x="0" y="0" width="240" height="100" rx="6"/>
+    <text class="title" x="10" y="20">图例</text>
+    <text class="item" x="10" y="40">— 实线箭头：聚合/组合关系</text>
+    <text class="item" x="10" y="58">— 虚线箭头：继承关系</text>
+    <text class="item" x="10" y="76">— 蓝色框：基类</text>
+    <text class="item" x="10" y="94">— 绿色框：子类</text>
+  </g>
+
+  <!-- New structure note -->
+  <g transform="translate(30,620)">
+    <rect class="box" x="0" y="0" width="1140" height="60" rx="6" fill="#fff8dc" stroke="#d2691e"/>
+    <text class="title" x="12" y="20">新的类继承结构</text>
+    <text class="item" x="12" y="40">• TrainConfigBase: 所有训练配置的基类，包含通用参数</text>
+    <text class="item" x="12" y="58">• SFTTrainConfig/DPOTrainConfig/GRPOTrainConfig: 特定训练阶段的配置类</text>
+  </g>
+</svg>

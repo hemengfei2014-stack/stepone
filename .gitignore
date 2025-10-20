@@ -1,0 +1,12 @@
+__pycache__/
+data
+result
+last_checkpoint.bin
+dpo.bin
+ckpt_dir/
+tmp
+patch_*
+.pyscn
+logs
+scripts/test_schedulers/log
+scripts/test_optimizers/log

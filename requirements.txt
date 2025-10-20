@@ -1,0 +1,16 @@
+bottle==0.13.4
+deepspeed==0.17.6
+huggingface_hub==0.34.4
+matplotlib==3.10.7
+modelscope==1.29.2
+numpy==2.3.4
+packaging==25.0
+pandas==2.3.3
+PyYAML==6.0.3
+safetensors==0.6.2
+scikit_learn==1.7.2
+torch==2.6.0
+torchvision==0.21.0
+tqdm==4.67.1
+transformers==4.55.2
+waitress==3.0.2

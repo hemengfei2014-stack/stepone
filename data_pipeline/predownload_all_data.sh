@@ -1,0 +1,1 @@
+modelscope download --dataset qibin0506/cortex-train-data-v2 --local_dir ./data
