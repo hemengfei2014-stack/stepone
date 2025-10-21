@@ -6,6 +6,7 @@ parallel processing, checkpoint management, and data partitioning.
 """
 
 from .parallel import Parallel, DsParallel
+from .local_parallel import LocalParallel
 from .checkpoint import (
     save_checkpoint,
     load_checkpoint,
@@ -22,6 +23,7 @@ from .checkpoint import (
 __all__ = [
     'Parallel',
     'DsParallel',
+    'LocalParallel',
     'save_checkpoint',
     'load_checkpoint',
     'load_checkpoint_for_eval',
